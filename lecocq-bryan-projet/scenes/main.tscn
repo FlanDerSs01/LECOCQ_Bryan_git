@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dbt8y4gy26cmp" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://j7tapxshu6te" path="res://assets/kenney_scribble-platformer/Spritesheet/spritesheet_retina.png" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cajpexnckrwka" path="res://scenes/character.tscn" id="3_sugp2"]
+[ext_resource type="FontFile" uid="uid://dhd7ighlc6fkm" path="res://assets/SuperMario256.ttf" id="4_jyhfs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4dx81"]
 texture = ExtResource("2_0wfyh")
@@ -8589,3 +8590,72 @@ tile_set = SubResource("TileSet_sugp2")
 
 [node name="Character" parent="." unique_id=1653022640 instance=ExtResource("3_sugp2")]
 position = Vector2(546, 446)
+
+[node name="Timer" type="Timer" parent="." unique_id=2002609591]
+
+[node name="PartieTimer" type="Timer" parent="." unique_id=1280709085]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=186277809]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=295917564]
+offset_left = 13.0
+offset_top = 11.0
+offset_right = 53.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="TempsLabel" type="Label" parent="CanvasLayer" unique_id=353786083]
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 56.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+
+[node name="EcranFin" type="ColorRect" parent="CanvasLayer" unique_id=451915268]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12941177, 0.12941177, 0.12941177, 0.5921569)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/EcranFin" unique_id=39291846]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/EcranFin/CenterContainer" unique_id=1687159124]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Titre" type="Label" parent="CanvasLayer/EcranFin/CenterContainer/VBoxContainer" unique_id=978461801]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "GAME ENDED"
+horizontal_alignment = 1
+
+[node name="ScoreFinal" type="Label" parent="CanvasLayer/EcranFin/CenterContainer/VBoxContainer" unique_id=1751622688]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "FInal score"
+
+[node name="Retry" type="Button" parent="CanvasLayer/EcranFin/CenterContainer/VBoxContainer" unique_id=1808823413]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.93973, 0.9024962, 1.540184e-06, 1)
+theme_override_fonts/font = ExtResource("4_jyhfs")
+text = "RETRY"
