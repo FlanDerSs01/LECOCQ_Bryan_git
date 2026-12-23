@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://cajpexnckrwka"]
 
 [ext_resource type="Script" uid="uid://6hilj4ref886" path="res://scripts/character.gd" id="1_agfs1"]
+[ext_resource type="Texture2D" uid="uid://dq2tbu7egmha6" path="res://assets/kenney_scribble-platformer/PNG/Retina/character_roundRed.png" id="2_rkhd4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cxlvu"]
+radius = 41.0
+height = 126.0
 
 [node name="Character" type="CharacterBody2D" unique_id=1653022640]
 script = ExtResource("1_agfs1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1273560650]
+texture = ExtResource("2_rkhd4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1622565630]
+shape = SubResource("CapsuleShape2D_cxlvu")
