@@ -9,6 +9,7 @@ height = 126.0
 
 [node name="Character" type="CharacterBody2D" unique_id=1653022640 groups=["player"]]
 script = ExtResource("1_agfs1")
+speed = 350.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1273560650]
 texture = ExtResource("2_rkhd4")
